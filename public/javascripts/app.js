@@ -1,13 +1,12 @@
-// =============================================
+
 // VARIABLES GLOBALES
-// =============================================
 var map;
 var monumentos = [];
 var loggedIn = false;
 
-// =============================================
+
 // INICIALIZACION
-// =============================================
+
 document.addEventListener('DOMContentLoaded', function () {
     inicializarMapa();
     cargarMonumentos();
@@ -15,9 +14,9 @@ document.addEventListener('DOMContentLoaded', function () {
     configurarEventos();
 });
 
-// =============================================
+
 // MAPA LEAFLET
-// =============================================
+
 function inicializarMapa() {
     map = L.map('map').setView([36.7213, -4.4214], 15);
 
@@ -26,9 +25,8 @@ function inicializarMapa() {
     }).addTo(map);
 }
 
-// =============================================
 // FETCH - Cargar monumentos desde el geojson
-// =============================================
+
 function cargarMonumentos() {
     fetch('/data/monumentos.geojson')
         .then(function (response) {
@@ -44,9 +42,9 @@ function cargarMonumentos() {
         });
 }
 
-// =============================================
+
 // MARCADORES EN EL MAPA
-// =============================================
+
 function pintarMarcadores() {
     monumentos.forEach(function (monumento) {
         var coords = monumento.geometry.coordinates;
@@ -63,9 +61,9 @@ function pintarMarcadores() {
     });
 }
 
-// =============================================
+
 // LISTADO LATERAL (SIDEBAR)
-// =============================================
+
 function pintarListado() {
     var contenedor = document.getElementById('listado-monumentos');
     contenedor.innerHTML = '';
@@ -114,9 +112,7 @@ function pintarListado() {
     });
 }
 
-// =============================================
 // CENTRAR MAPA + SWEETALERT2
-// =============================================
 function centrarYMostrarInfo(monumento) {
     var coords = monumento.geometry.coordinates;
     var lat = coords[1];
@@ -140,9 +136,8 @@ function centrarYMostrarInfo(monumento) {
     });
 }
 
-// =============================================
 // LOGIN / LOGOUT
-// =============================================
+
 function configurarEventos() {
     // Boton Entrar del modal
     document.getElementById('btn-entrar').addEventListener('click', function () {
@@ -224,9 +219,9 @@ function actualizarUI() {
     pintarListado();
 }
 
-// =============================================
+
 // FAVORITOS - LOCALSTORAGE
-// =============================================
+
 function getFavoritos() {
     var favs = localStorage.getItem('favoritos');
     return favs ? JSON.parse(favs) : [];
